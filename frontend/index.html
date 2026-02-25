@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dynamic Weather</title>
+    <!-- Use a premium font: Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <!-- Phosphor Icons for high-quality scalable icons -->
+    <script src="https://unpkg.com/@phosphor-icons/web"></script>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="theme-default">
+    <div class="overlay-glass"></div>
+    
+    <main class="container">
+        <!-- Search Section -->
+        <div class="search-section">
+            <form id="search-form" class="search-form">
+                <i class="ph ph-magnifying-glass search-icon"></i>
+                <input type="text" id="city-input" placeholder="Search for a city..." autocomplete="off" required>
+                <button type="submit" class="search-btn">Search</button>
+            </form>
+            <div id="error-message" class="error-wrapper hidden">
+                <i class="ph-fill ph-warning-circle"></i>
+                <span id="error-text">City not found.</span>
+            </div>
+        </div>
+
+        <!-- Weather Display Card (Glassmorphism) -->
+        <div id="weather-card" class="weather-card hidden">
+            <!-- Loading State -->
+            <div id="loading" class="loading-overlay hidden">
+                <div class="spinner"></div>
+            </div>
+
+            <!-- Current Weather Main Header -->
+            <div class="weather-header">
+                <div class="location-details">
+                    <h1 id="city-name" class="city-name">--</h1>
+                    <p id="weather-description" class="weather-desc">--</p>
+                </div>
+                <div class="weather-icon-wrapper">
+                    <img id="weather-icon" src="" alt="Weather Icon" class="main-icon hidden">
+                </div>
+            </div>
+
+            <!-- Main Temperature -->
+            <div class="temperature-display">
+                <span id="temperature" class="temp-value">--</span>
+                <span class="temp-unit">°C</span>
+            </div>
+
+            <div class="divider"></div>
+
+            <!-- Secondary Metrics -->
+            <div class="weather-metrics">
+                <div class="metric-item">
+                    <div class="metric-icon-wrapper humidity">
+                        <i class="ph-fill ph-drop"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Humidity</span>
+                        <span id="humidity" class="metric-value">--%</span>
+                    </div>
+                </div>
+
+                <div class="metric-item">
+                    <div class="metric-icon-wrapper wind">
+                        <i class="ph-fill ph-wind"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Wind</span>
+                        <span id="wind-speed" class="metric-value">-- m/s</span>
+                    </div>
+                </div>
+
+                <div class="metric-item">
+                    <div class="metric-icon-wrapper feels">
+                        <i class="ph-fill ph-thermometer"></i>
+                    </div>
+                    <div class="metric-info">
+                        <span class="metric-label">Feels Like</span>
+                        <span class="metric-value"><span id="feels-like">--</span>°</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+</body>
+</html>
